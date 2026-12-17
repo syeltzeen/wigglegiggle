@@ -3,7 +3,7 @@
     $area = config('school.area');
     $siteName = config('app.name');
     $pageTitle = $title ? $title.' | '.$siteName : $siteName.' | Opening '.config('school.opening').($area ? ' in '.$area : '');
-    $pageDescription = $description ?? 'Pelita Kids is a new childcare centre for working parents. Safe, loving care for children aged 2 to 6, '.config('school.days').', '.config('school.hours').'. Meals, nap time, play and daily updates. Register your interest for a founding-family place.';
+    $pageDescription = $description ?? 'Wiggle & Giggle is a new childcare centre for working parents. Safe, loving care for children aged 2 to 6, '.config('school.days').', '.config('school.hours').'. Meals, nap time, play and daily updates. Register your interest for a founding-family place.';
     $nav = [
         ['home', 'Home'],
         ['care', 'Care & Hours'],
@@ -118,7 +118,7 @@
             </div>
         </div>
         <div class="border-t border-white/10 py-5 text-center text-sm text-white/50">
-            &copy; {{ date('Y') }} {{ $siteName }}. Small hearts, bright lights.
+            &copy; {{ date('Y') }} {{ $siteName }}. Play, laugh and grow.
         </div>
     </footer>
 

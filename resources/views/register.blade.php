@@ -1,4 +1,4 @@
-<x-layout title="Register interest" description="Register your interest for Pelita Kids childcare. Free, no commitment. Founding families get priority places and a visit before opening.">
+<x-layout title="Register interest" description="Register your interest for Wiggle & Giggle childcare. Free, no commitment. Founding families get priority places and a visit before opening.">
     <x-page-hero eyebrow="Founding families" title="Register your interest" emoji="📝">
         It's free and takes one minute. We'll contact you with fees, the opening date and a time to come and visit.
     </x-page-hero>
@@ -81,7 +81,7 @@
             </fieldset>
 
             <button type="submit" data-confetti class="btn-primary mt-8 w-full text-lg sm:w-auto">Register my interest 🎉</button>
-            <p class="mt-3 text-sm text-ink/60">We only use your details to contact you about Pelita Kids. No spam.</p>
+            <p class="mt-3 text-sm text-ink/60">We only use your details to contact you about Wiggle &amp; Giggle. No spam.</p>
         </form>
 
         <aside class="reveal space-y-5" style="--d: 150ms">

@@ -42,13 +42,13 @@
     {{-- house --}}
     <rect x="150" y="190" width="220" height="170" rx="14" fill="#fff"/>
     <path d="M136 200 260 110l124 90Z" fill="#ff8a7a" stroke="#ff8a7a" stroke-width="10" stroke-linejoin="round"/>
-    {{-- lantern window on the roof --}}
+    {{-- giggling face window on the roof --}}
     <circle cx="260" cy="162" r="20" fill="#fff4cc"/>
-    <g class="svg-part animate-bob">
-        <path d="M253 152h14l-2-3h-10Z" fill="#0e8a6b"/>
-        <path d="M253 152c-2 4-2 14 0 18h14c2-4 2-14 0-18Z" fill="#14a37f"/>
-        <path d="M257 155c-1 3-1 9 0 12h6c1-3 1-9 0-12Z" fill="#fcc419"/>
-        <path d="M253 170h14l-2 3h-10Z" fill="#0e8a6b"/>
+    <g class="svg-part animate-wiggle">
+        <circle cx="260" cy="162" r="13" fill="#ffd95a"/>
+        <path d="M253 159q2.5-3.5 5 0M262 159q2.5-3.5 5 0" stroke="#1f3b4d" stroke-width="2" stroke-linecap="round"/>
+        <path d="M254 164h12q-1 7-6 7t-6-7Z" fill="#1f3b4d"/>
+        <circle cx="251.5" cy="165" r="2" fill="#ff8a7a" opacity=".6"/><circle cx="268.5" cy="165" r="2" fill="#ff8a7a" opacity=".6"/>
     </g>
     {{-- windows with curtains --}}
     <rect x="175" y="220" width="56" height="48" rx="10" fill="#dff3ff"/>

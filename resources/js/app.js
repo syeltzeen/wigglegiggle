@@ -21,7 +21,7 @@ document.querySelectorAll('[data-whatsapp]').forEach((button) => {
         const number = window.SCHOOL_WHATSAPP;
 
         if (number) {
-            const text = encodeURIComponent('Assalamualaikum, I would like to know more about Pelita Kids childcare.');
+            const text = encodeURIComponent('Assalamualaikum, I would like to know more about Wiggle & Giggle childcare.');
             window.open(`https://wa.me/${number}?text=${text}`, '_blank', 'noopener');
 
             return;

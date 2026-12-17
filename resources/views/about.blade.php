@@ -9,7 +9,7 @@
     ];
 @endphp
 
-<x-layout title="Our Promise" description="Why working parents trust Pelita Kids: safety first, small groups, clean rooms, fresh halal meals, a caring Islamic environment and daily updates.">
+<x-layout title="Our Promise" description="Why working parents trust Wiggle & Giggle: safety first, small groups, clean rooms, fresh halal meals, a caring Islamic environment and daily updates.">
     <x-page-hero eyebrow="Our promise" title="Your child, cared for like family" emoji="🤗">
         Leaving your child while you work is never easy. Here's how we make sure they're safe, happy and well looked after every day.
     </x-page-hero>
@@ -30,11 +30,11 @@
 
     <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div class="reveal grid items-center gap-10 rounded-[2.5rem] bg-white p-8 shadow-sm ring-1 ring-ink/5 sm:p-12 md:grid-cols-[auto_1fr]">
-            <x-logo-mark class="animate-float mx-auto size-28 md:size-36" />
+            <x-logo-mark class="animate-wiggle mx-auto size-28 md:size-36" />
             <div>
-                <p class="font-extrabold tracking-wide text-coral-500 uppercase">Why "Pelita"?</p>
-                <h2 class="mt-2 font-display text-3xl font-extrabold sm:text-4xl">Every child is a light</h2>
-                <p class="mt-4 text-lg text-ink/70">A pelita is a small oil lamp that lights up the home. That's how we see every child who walks through our door, and why we want our centre to be a warm, bright place for them while you're at work.</p>
+                <p class="font-extrabold tracking-wide text-coral-500 uppercase">Why "Wiggle &amp; Giggle"?</p>
+                <h2 class="mt-2 font-display text-3xl font-extrabold sm:text-4xl">Because that's how childhood should feel</h2>
+                <p class="mt-4 text-lg text-ink/70">Children are happiest when they're free to move, play and laugh. So we built our days around just that: plenty of wiggling, lots of giggling, and a calm, caring place to rest in between, while you're at work.</p>
                 <a href="{{ route('register') }}" class="btn-primary mt-6">Register interest</a>
             </div>
         </div>

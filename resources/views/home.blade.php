@@ -49,7 +49,7 @@
                     Go to work with <span class="text-leaf-600">peace of mind</span>. We'll take <span class="relative whitespace-nowrap text-coral-500">good care<svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 120 12" fill="none" aria-hidden="true"><path d="M2 9c30-6 80-8 116-3" stroke="#fcc419" stroke-width="5" stroke-linecap="round"/></svg></span> of them.
                 </h1>
                 <p class="reveal mt-6 max-w-lg text-lg text-ink/75" style="--d: 120ms">
-                    Pelita Kids is a new childcare centre{{ config('school.area') ? ' in '.config('school.area') : '' }} for children aged 2 to 6. Open {{ $days }}, {{ $hours }}, with home-cooked meals, nap time and lots of play in a caring Islamic environment.
+                    Wiggle &amp; Giggle is a new childcare centre{{ config('school.area') ? ' in '.config('school.area') : '' }} for children aged 2 to 6. Open {{ $days }}, {{ $hours }}, with home-cooked meals, nap time and lots of play in a caring Islamic environment.
                 </p>
                 <div class="reveal mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap [&>a]:whitespace-nowrap" style="--d: 220ms">
                     <a href="{{ route('register') }}" class="btn-primary text-lg">Register interest, it's free</a>
@@ -110,7 +110,7 @@
         </div>
     </section>
 
-    {{-- A day at Pelita --}}
+    {{-- A day at Wiggle & Giggle --}}
     <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div class="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-start">
             <div class="reveal lg:sticky lg:top-28">

@@ -14,7 +14,7 @@ class SiteTest extends TestCase
     public function test_public_pages_load(): void
     {
         foreach (['/', '/care', '/about', '/register', '/thank-you'] as $url) {
-            $this->get($url)->assertOk()->assertSee('Pelita');
+            $this->get($url)->assertOk()->assertSee('Wiggle');
         }
     }
 

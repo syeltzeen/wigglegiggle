@@ -10,12 +10,12 @@ class DatabaseSeeder extends Seeder
 {
     /**
      * Demo data for the preview site.
-     * Demo admin login: admin@pelita.test / demo1234 (preview only; change before going live).
+     * Demo admin login: admin@wigglegiggle.test / demo1234 (preview only; change before going live).
      */
     public function run(): void
     {
         User::updateOrCreate(
-            ['email' => 'admin@pelita.test'],
+            ['email' => 'admin@wigglegiggle.test'],
             ['name' => 'Admin', 'password' => 'demo1234'],
         );
 

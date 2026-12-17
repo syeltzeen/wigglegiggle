@@ -1,15 +1,21 @@
 @props(['class' => 'size-10'])
-{{-- Pelita mark: a glowing lantern with a crescent on top. --}}
+{{-- Wiggle & Giggle mark: a giggling face inside a ring of rainbow petals. --}}
 <svg {{ $attributes->merge(['class' => $class]) }} viewBox="0 0 64 64" fill="none" aria-hidden="true">
     <circle cx="32" cy="32" r="31" fill="#ecfdf7"/>
-    <circle cx="32" cy="35" r="18" fill="#fcc419" opacity=".3"/>
-    <g transform="translate(32 32) scale(1.1) translate(-32 -27)">
-    <path d="M36.5 6.5a5 5 0 1 0 0 8 4 4 0 1 1 0-8Z" fill="#fcc419"/>
-    <path d="M32 15v4" stroke="#1f3b4d" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M24 22h16l-2-3H26Z" fill="#0e8a6b"/>
-    <path d="M24 22c-3 5-3 17 0 22h16c3-5 3-17 0-22Z" fill="#14a37f"/>
-    <path d="M28 25c-1.5 4-1.5 12 0 16h8c1.5-4 1.5-12 0-16Z" fill="#fff4cc"/>
-    <path d="M32 29c-2 2.5-2.5 4.5-1 6.5a1.6 1.6 0 0 0 2 0c1.5-2 1-4-1-6.5Z" fill="#ff8a7a"/>
-    <path d="M24 44h16l-2 4H26Z" fill="#0e8a6b"/>
-    </g>
+    <circle cx="53" cy="32" r="8" fill="#14a37f"/>
+    <circle cx="49" cy="44.3" r="8" fill="#5cb8f0"/>
+    <circle cx="38.5" cy="52" r="8" fill="#a07cf0"/>
+    <circle cx="25.5" cy="52" r="8" fill="#ff8a7a"/>
+    <circle cx="15" cy="44.3" r="8" fill="#fcc419"/>
+    <circle cx="11" cy="32" r="8" fill="#14a37f"/>
+    <circle cx="15" cy="19.7" r="8" fill="#5cb8f0"/>
+    <circle cx="25.5" cy="12" r="8" fill="#a07cf0"/>
+    <circle cx="38.5" cy="12" r="8" fill="#ff8a7a"/>
+    <circle cx="49" cy="19.7" r="8" fill="#fcc419"/>
+    <circle cx="32" cy="32" r="19" fill="#ffd95a"/>
+    <path d="M22.5 29.5q3.5-5 7 0M34.5 29.5q3.5-5 7 0" stroke="#1f3b4d" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M23.5 35h17q-1.5 10-8.5 10t-8.5-10Z" fill="#1f3b4d"/>
+    <path d="M27.5 42.5q4.5-4 9 0q-4.5 3-9 0Z" fill="#ff8a7a"/>
+    <circle cx="21" cy="36" r="3" fill="#ff8a7a" opacity=".6"/>
+    <circle cx="43" cy="36" r="3" fill="#ff8a7a" opacity=".6"/>
 </svg>
