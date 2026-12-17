@@ -26,7 +26,6 @@
     <meta name="theme-color" content="#0e8a6b">
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <script>document.documentElement.classList.add('js')</script>
-    @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen font-sans antialiased">

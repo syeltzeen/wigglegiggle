@@ -1,6 +1,5 @@
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
-import { bunny } from 'laravel-vite-plugin/fonts';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
@@ -8,13 +7,20 @@ export default defineConfig({
         laravel({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
-            fonts: [
-                bunny('Baloo 2', { weights: [600, 700, 800] }),
-                bunny('Nunito', { weights: [400, 600, 700, 800] }),
-            ],
         }),
         tailwindcss(),
     ],
+    experimental: {
+        // Font files are linked relative to the CSS file, so they load when the
+        // site lives in a sub-folder (preview.zircodigital.com/wigglegiggle).
+        renderBuiltUrl(filename, { hostType }) {
+            if (hostType === 'css') {
+                return { relative: true };
+            }
+
+            return { relative: false };
+        },
+    },
     server: {
         watch: {
             ignored: ['**/storage/framework/views/**'],
