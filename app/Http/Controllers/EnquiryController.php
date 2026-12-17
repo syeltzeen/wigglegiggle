@@ -26,13 +26,15 @@ class EnquiryController extends Controller
             'start_term' => ['nullable', Rule::in(array_keys(Enquiry::START_TERMS))],
             'message' => ['nullable', 'string', 'max:1000'],
         ], [
+            'required' => 'Please fill in :attribute.',
             'phone.regex' => 'Please enter a valid phone number, e.g. 012-345 6789.',
             'child_dob.after' => 'We look after children aged 2 to 6.',
         ], [
             'parent_name' => 'your name',
-            'child_name' => "child's name",
-            'child_dob' => 'date of birth',
-            'programme' => 'care needed',
+            'phone' => 'your phone number',
+            'child_name' => "your child's name",
+            'child_dob' => "your child's date of birth",
+            'programme' => 'the care you need',
         ]);
 
         $enquiry = Enquiry::create($data);

@@ -4,7 +4,7 @@
     @if ($set === 'a')
         <svg class="animate-float absolute top-[5%] right-[30%] hidden size-10 sm:block" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1Z" fill="#fcc419"/></svg>
         <svg class="animate-twinkle absolute top-[18%] right-[6%] size-6" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z" fill="#a07cf0"/></svg>
-        <svg class="animate-float-slow absolute bottom-[10%] left-[47%] hidden size-10 sm:block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#5cb8f0" stroke-width="3"/></svg>
+        <svg class="animate-float-slow absolute right-[14%] bottom-[8%] hidden size-10 sm:block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#5cb8f0" stroke-width="3"/></svg>
         <svg class="animate-bob absolute right-[3%] bottom-[22%] hidden h-6 w-14 sm:block" viewBox="0 0 56 20"><path d="M2 10c6-8 12-8 18 0s12 8 18 0 12-8 16 0" fill="none" stroke="#ff8a7a" stroke-width="4" stroke-linecap="round"/></svg>
     @else
         <svg class="animate-twinkle absolute top-[10%] right-[8%] size-7" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z" fill="#fcc419"/></svg>
