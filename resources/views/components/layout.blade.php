@@ -25,6 +25,7 @@
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#0e8a6b">
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <script>document.documentElement.classList.add('js')</script>
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -41,10 +42,10 @@
 
     <header class="sticky top-0 z-40 border-b border-leaf-100/70 bg-cream/90 backdrop-blur" data-header>
         <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-            <a href="{{ route('home') }}" class="flex items-center gap-2.5" aria-label="{{ $siteName }} home">
-                <x-logo-mark class="size-11" />
+            <a href="{{ route('home') }}" class="group flex items-center gap-2.5" aria-label="{{ $siteName }} home">
+                <x-logo-mark class="group-hover-wiggle size-11" />
                 <span class="leading-none">
-                    <span class="block font-display text-2xl font-extrabold text-leaf-700">{{ config('app.name') }}</span>
+                    <x-rainbow-text :text="config('app.name')" class="block font-display text-2xl font-extrabold" />
                     <span class="block text-xs font-bold tracking-wide text-ink/60 uppercase">Childcare Centre{{ $area ? ' · '.$area : '' }}</span>
                 </span>
             </a>
@@ -77,7 +78,17 @@
         {{ $slot }}
     </main>
 
-    <footer class="mt-24 bg-ink text-white/80">
+    <footer class="relative mt-40 bg-ink text-white/80">
+        {{-- grassy hills with flowers --}}
+        <svg aria-hidden="true" class="absolute bottom-full left-0 h-24 w-full" viewBox="0 0 1440 96" preserveAspectRatio="none" fill="none">
+            <path d="M0 60c160-50 320-50 480-10s320 40 480 0 320-50 480-10v56H0Z" fill="#14a37f"/>
+            <path d="M0 80c200-30 400-30 600 0s400 20 600-6 200-10 240-4v26H0Z" fill="#1f3b4d"/>
+        </svg>
+        <div aria-hidden="true" class="pointer-events-none absolute -top-20 left-0 flex w-full justify-around px-6">
+            @foreach (['#ff8a7a', '#fcc419', '#a07cf0', '#5cb8f0', '#ff8a7a'] as $i => $petal)
+                <svg class="animate-wiggle h-12 w-8 origin-bottom {{ $i > 2 ? 'hidden sm:block' : '' }}" style="animation-duration: {{ 2.6 + $i * 0.4 }}s" viewBox="0 0 32 48"><path d="M16 48V20" stroke="#0e8a6b" stroke-width="3"/><path d="M16 34c-6-6-10-2-8 2s8 2 8-2Z" fill="#0e8a6b"/><circle cx="16" cy="8" r="6" fill="{{ $petal }}"/><circle cx="8" cy="14" r="6" fill="{{ $petal }}"/><circle cx="24" cy="14" r="6" fill="{{ $petal }}"/><circle cx="11" cy="22" r="6" fill="{{ $petal }}"/><circle cx="21" cy="22" r="6" fill="{{ $petal }}"/><circle cx="16" cy="16" r="5" fill="#fff4cc"/></svg>
+            @endforeach
+        </div>
         <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
             <div>
                 <div class="flex items-center gap-2.5">
@@ -112,7 +123,8 @@
     </footer>
 
     {{-- Floating WhatsApp --}}
-    <button type="button" data-whatsapp class="fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl shadow-black/20 transition hover:scale-105 sm:right-6 sm:bottom-6" aria-label="Chat with us on WhatsApp">
+    <button type="button" data-whatsapp class="animate-bob fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl shadow-black/20 sm:right-6 sm:bottom-6" aria-label="Chat with us on WhatsApp">
+        <span aria-hidden="true" class="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-30" style="animation-duration: 2.5s"></span>
         <svg class="size-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.8a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6Zm0-21.6A11.8 11.8 0 0 0 1.8 17.9L.1 24l6.3-1.6A11.8 11.8 0 1 0 12 .2Z"/></svg>
     </button>
 

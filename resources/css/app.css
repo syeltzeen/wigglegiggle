@@ -55,19 +55,109 @@ body {
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath d='M0 24c120 18 240 24 360 12S600 0 720 6s240 30 360 30 240-18 360-24v36H0z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
+/* Playful polka-dot background for soft sections */
+.bg-dots {
+    background-image: radial-gradient(rgb(20 163 127 / 0.09) 2px, transparent 2.5px);
+    background-size: 26px 26px;
+}
+
+/* ---------- Animations ---------- */
 @keyframes float {
     0%, 100% { transform: translateY(0) rotate(0deg); }
     50% { transform: translateY(-10px) rotate(3deg); }
 }
-.animate-float {
-    animation: float 6s ease-in-out infinite;
+@keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
 }
-.animate-float-slow {
-    animation: float 9s ease-in-out infinite;
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-9deg); }
+    75% { transform: rotate(9deg); }
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+@keyframes drift {
+    from { transform: translateX(-140px); }
+    to { transform: translateX(640px); }
+}
+@keyframes rise {
+    0% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-16px) rotate(4deg); }
+    100% { transform: translateY(0) rotate(-4deg); }
+}
+@keyframes swing {
+    0%, 100% { transform: rotate(14deg); }
+    50% { transform: rotate(-14deg); }
+}
+@keyframes twinkle {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    50% { transform: scale(0.6) rotate(20deg); opacity: 0.5; }
+}
+@keyframes flap {
+    0%, 100% { transform: scaleX(1); }
+    50% { transform: scaleX(0.35); }
+}
+@keyframes fly {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-40px, -30px); }
+    50% { transform: translate(-80px, 10px); }
+    75% { transform: translate(-30px, 30px); }
+    100% { transform: translate(0, 0); }
+}
+@keyframes blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.1); }
+}
+@keyframes jelly {
+    0%, 100% { transform: scale(1, 1); }
+    30% { transform: scale(1.08, 0.92); }
+    50% { transform: scale(0.95, 1.05); }
+    70% { transform: scale(1.03, 0.97); }
+}
+@keyframes pop-in {
+    0% { opacity: 0; transform: translateY(28px) scale(0.94); }
+    70% { opacity: 1; transform: translateY(-4px) scale(1.01); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-float-slow { animation: float 9s ease-in-out infinite; }
+.animate-bob { animation: bob 2.6s ease-in-out infinite; }
+.animate-wiggle { animation: wiggle 2.4s ease-in-out infinite; }
+.animate-twinkle { animation: twinkle 2.2s ease-in-out infinite; }
+.animate-spin-slow { animation: spin 24s linear infinite; }
+
+/* SVG parts rotate/scale around their own centre */
+.svg-part { transform-box: fill-box; transform-origin: center; }
+.svg-drift { animation: drift 38s linear infinite; }
+.svg-drift-slow { animation: drift 60s linear infinite; animation-delay: -25s; }
+.svg-rise { animation: rise 5s ease-in-out infinite; }
+.svg-swing { transform-box: view-box; animation: swing 2.8s ease-in-out infinite; }
+.svg-flap { animation: flap 0.35s ease-in-out infinite; }
+.svg-fly { animation: fly 9s ease-in-out infinite; }
+.svg-blink { animation: blink 4s infinite; }
+
+/* Hover fun */
+.hover-jelly:hover { animation: jelly 0.6s ease; }
+.group:hover .group-hover-wiggle { animation: wiggle 0.6s ease-in-out 2; }
+.group:hover .group-hover-bounce { animation: bob 0.5s ease-in-out 2; }
+
+/* Scroll reveal: JS adds .is-visible */
+.js .reveal { opacity: 0; }
+.js .reveal.is-visible {
+    opacity: 1;
+    animation: pop-in 0.7s cubic-bezier(.2, .8, .3, 1.2) backwards;
+    animation-delay: var(--d, 0ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .animate-float, .animate-float-slow { animation: none; }
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    .js .reveal { opacity: 1; }
     html { scroll-behavior: auto; }
 }
 
@@ -79,6 +169,7 @@ body {
 }
 @utility btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full text-center px-6 py-3 font-extrabold transition focus-visible:ring-4 focus-visible:outline-none;
+    &:hover { animation: jelly 0.6s ease; }
 }
 @utility btn-primary {
     @apply btn bg-leaf-600 text-white shadow-lg shadow-leaf-600/25 hover:bg-leaf-700 focus-visible:ring-leaf-100;
@@ -88,4 +179,18 @@ body {
 }
 @utility btn-ghost {
     @apply btn border-2 border-ink/15 bg-white text-ink hover:border-leaf-500 hover:text-leaf-700 focus-visible:ring-leaf-100;
+}
+
+/* Confetti burst */
+@keyframes confetti {
+    to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
+}
+.confetti-bit {
+    position: fixed;
+    z-index: 60;
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    pointer-events: none;
+    animation: confetti 0.9s cubic-bezier(.15, .7, .4, 1) forwards;
 }

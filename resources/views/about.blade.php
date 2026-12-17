@@ -10,15 +10,15 @@
 @endphp
 
 <x-layout title="Our Promise" description="Why working parents trust Pelita Kids: safety first, small groups, clean rooms, fresh halal meals, a caring Islamic environment and daily updates.">
-    <x-page-hero eyebrow="Our promise" title="Your child, cared for like family">
+    <x-page-hero eyebrow="Our promise" title="Your child, cared for like family" emoji="🤗">
         Leaving your child while you work is never easy. Here's how we make sure they're safe, happy and well looked after every day.
     </x-page-hero>
 
     <section class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            @foreach ($promises as [$title, $text, $tone])
-                <div class="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-ink/5">
-                    <span class="grid size-12 place-items-center rounded-2xl {{ $tone }}">
+            @foreach ($promises as $i => [$title, $text, $tone])
+                <div class="group reveal rounded-3xl bg-white p-7 shadow-sm ring-1 ring-ink/5 transition duration-300 hover:-translate-y-2 hover:rotate-[-1deg] hover:shadow-xl" style="--d: {{ ($i % 3) * 110 }}ms">
+                    <span class="group-hover-wiggle grid size-12 place-items-center rounded-2xl {{ $tone }}">
                         <svg class="size-6" viewBox="0 0 20 20" fill="currentColor"><path d="M8 14.6 3.4 10l1.4-1.4L8 11.8l7.2-7.2 1.4 1.4Z"/></svg>
                     </span>
                     <h2 class="mt-5 font-display text-xl font-bold">{{ $title }}</h2>
@@ -29,8 +29,8 @@
     </section>
 
     <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div class="grid items-center gap-10 rounded-[2.5rem] bg-white p-8 shadow-sm ring-1 ring-ink/5 sm:p-12 md:grid-cols-[auto_1fr]">
-            <x-logo-mark class="mx-auto size-28 md:size-36" />
+        <div class="reveal grid items-center gap-10 rounded-[2.5rem] bg-white p-8 shadow-sm ring-1 ring-ink/5 sm:p-12 md:grid-cols-[auto_1fr]">
+            <x-logo-mark class="animate-float mx-auto size-28 md:size-36" />
             <div>
                 <p class="font-extrabold tracking-wide text-coral-500 uppercase">Why "Pelita"?</p>
                 <h2 class="mt-2 font-display text-3xl font-extrabold sm:text-4xl">Every child is a light</h2>

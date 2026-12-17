@@ -1,10 +1,10 @@
 <x-layout title="Register interest" description="Register your interest for Pelita Kids childcare. Free, no commitment. Founding families get priority places and a visit before opening.">
-    <x-page-hero eyebrow="Founding families" title="Register your interest">
+    <x-page-hero eyebrow="Founding families" title="Register your interest" emoji="📝">
         It's free and takes one minute. We'll contact you with fees, the opening date and a time to come and visit.
     </x-page-hero>
 
     <section class="mx-auto grid max-w-6xl gap-8 px-4 pb-8 sm:px-6 lg:grid-cols-[1.5fr_1fr]">
-        <form method="POST" action="{{ route('register.store') }}" class="rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-ink/5 sm:p-10" novalidate>
+        <form method="POST" action="{{ route('register.store') }}" class="reveal rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-ink/5 sm:p-10" novalidate>
             @csrf
 
             @if ($errors->any())
@@ -56,7 +56,7 @@
                         <span class="field-label" id="programme-label">Care needed</span>
                         <div class="grid gap-3 sm:grid-cols-3" role="radiogroup" aria-labelledby="programme-label">
                             @foreach ($programmes as $value => $label)
-                                <label class="flex cursor-pointer items-start gap-3 rounded-2xl border-2 border-leaf-100 p-4 font-bold transition has-checked:border-leaf-500 has-checked:bg-leaf-50">
+                                <label class="flex cursor-pointer items-start gap-3 rounded-2xl border-2 border-leaf-100 p-4 font-bold transition hover:-translate-y-0.5 hover:border-leaf-500/50 has-checked:scale-[1.02] has-checked:border-leaf-500 has-checked:bg-leaf-50">
                                     <input type="radio" name="programme" value="{{ $value }}" class="mt-1 size-4 accent-leaf-600" @checked(old('programme', 'full_day') === $value)>
                                     <span>{{ $label }}</span>
                                 </label>
@@ -80,13 +80,13 @@
                 </div>
             </fieldset>
 
-            <button type="submit" class="btn-primary mt-8 w-full text-lg sm:w-auto">Register my interest</button>
+            <button type="submit" data-confetti class="btn-primary mt-8 w-full text-lg sm:w-auto">Register my interest 🎉</button>
             <p class="mt-3 text-sm text-ink/60">We only use your details to contact you about Pelita Kids. No spam.</p>
         </form>
 
-        <aside class="space-y-5">
+        <aside class="reveal space-y-5" style="--d: 150ms">
             <div class="rounded-[2rem] bg-sun-100 p-7">
-                <h2 class="font-display text-2xl font-extrabold">Founding-family perks</h2>
+                <h2 class="font-display text-2xl font-extrabold">Founding-family perks <span class="animate-twinkle inline-block" aria-hidden="true">⭐</span></h2>
                 <ul class="mt-4 space-y-3 font-bold">
                     @foreach (['A priority place when we open', 'A visit to see the centre before opening', 'Our opening offer', 'First to know the opening date'] as $perk)
                         <li class="flex gap-3"><span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-sun-400 text-ink"><svg class="size-4" viewBox="0 0 20 20" fill="currentColor"><path d="M8 14.6 3.4 10l1.4-1.4L8 11.8l7.2-7.2 1.4 1.4Z"/></svg></span>{{ $perk }}</li>

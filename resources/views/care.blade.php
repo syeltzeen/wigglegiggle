@@ -16,14 +16,14 @@
 @endphp
 
 <x-layout title="Care & Hours" description="Full-day and half-day childcare for children aged 2 to 6. Open {{ config('school.days') }}, {{ $hours }}. Meals, nap time, play and daily updates included.">
-    <x-page-hero eyebrow="Care & hours" title="Care that fits your working day">
+    <x-page-hero eyebrow="Care & hours" title="Care that fits your working day" emoji="⏰">
         Open {{ config('school.days') }}, {{ $hours }}. Choose full day or half day, and we'll look after the rest.
     </x-page-hero>
 
     <section class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
         <div class="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
             @foreach ($options as $i => [$name, $time, $for, $points])
-                <div @class(['rounded-3xl p-8 shadow-sm ring-1', 'bg-leaf-600 text-white ring-leaf-600' => $i === 0, 'bg-white ring-ink/5' => $i === 1])>
+                <div style="--d: {{ $i * 120 }}ms" @class(['reveal rounded-3xl p-8 shadow-sm ring-1 transition duration-300 hover:-translate-y-2 hover:shadow-xl', 'bg-leaf-600 text-white ring-leaf-600' => $i === 0, 'bg-white ring-ink/5' => $i === 1])>
                     <p @class(['text-sm font-extrabold uppercase tracking-wide', 'text-sun-300' => $i === 0, 'text-coral-500' => $i === 1])>{{ $for }}</p>
                     <h2 class="mt-1 font-display text-3xl font-extrabold">{{ $name }}</h2>
                     <p @class(['mt-1 font-bold', 'text-white/80' => $i === 0, 'text-leaf-600' => $i === 1])>{{ $time }}</p>
@@ -40,15 +40,15 @@
     </section>
 
     <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div class="text-center">
+        <div class="reveal text-center">
             <p class="font-extrabold tracking-wide text-coral-500 uppercase">How they spend the day</p>
             <h2 class="mt-2 font-display text-3xl font-extrabold sm:text-4xl">Play, rest and good habits</h2>
             <p class="mx-auto mt-3 max-w-2xl text-lg text-ink/70">No pressure, no exams. Just a happy routine where children play, make friends and pick up good habits.</p>
         </div>
         <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($activities as $i => [$name, $text])
-                <div class="flex gap-4 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-ink/5">
-                    <span @class(['grid size-12 shrink-0 place-items-center rounded-2xl font-display text-xl font-extrabold', ['bg-leaf-100 text-leaf-700', 'bg-sun-100 text-ink', 'bg-sky-100 text-sky-400', 'bg-coral-100 text-coral-500', 'bg-grape-100 text-grape-400', 'bg-leaf-100 text-leaf-700'][$i]])>{{ $i + 1 }}</span>
+                <div class="group reveal flex gap-4 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-ink/5 transition duration-300 hover:-translate-y-1 hover:rotate-[-1deg] hover:shadow-lg" style="--d: {{ $i * 80 }}ms">
+                    <span @class(['group-hover-wiggle grid size-12 shrink-0 place-items-center rounded-2xl text-2xl', ['bg-leaf-100 text-leaf-700', 'bg-sun-100 text-ink', 'bg-sky-100 text-sky-400', 'bg-coral-100 text-coral-500', 'bg-grape-100 text-grape-400', 'bg-leaf-100 text-leaf-700'][$i]]) aria-hidden="true">{{ ['🧸', '🎨', '📚', '🤲', '🛝', '😴'][$i] }}</span>
                     <div>
                         <h3 class="font-display text-lg font-bold">{{ $name }}</h3>
                         <p class="mt-1 text-ink/70">{{ $text }}</p>
@@ -59,9 +59,9 @@
     </section>
 
     <section class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="grid gap-8 rounded-[2.5rem] bg-sun-100 p-8 sm:p-12 md:grid-cols-2 md:items-center">
+        <div class="reveal grid gap-8 rounded-[2.5rem] bg-sun-100 p-8 sm:p-12 md:grid-cols-2 md:items-center">
             <div>
-                <h2 class="font-display text-3xl font-extrabold sm:text-4xl">What to bring</h2>
+                <h2 class="font-display text-3xl font-extrabold sm:text-4xl">What to bring <span class="animate-wiggle inline-block" aria-hidden="true">🎒</span></h2>
                 <p class="mt-3 text-lg text-ink/75">Meals, snacks and activity materials are on us. Please label everything with your child's name.</p>
             </div>
             <ul class="space-y-3">
